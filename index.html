@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff7f00">
+  <title>AI Image Generator</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.png">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+    h1 { color: #ff7f00; }
+    button {
+      padding: 12px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #ff7f00;
+      color: #fff;
+      cursor: pointer;
+    }
+    img { max-width: 90%; margin-top: 20px; border-radius: 12px; }
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 20px 0;
+      border-radius: 8px;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>AI Image Generator</h1>
+  <input type="text" id="prompt" placeholder="Enter your prompt...">
+  <button onclick="generateImage()">Generate</button>
+  <div id="result"></div>
+
+  <script>
+    async function generateImage() {
+      const prompt = document.getElementById('prompt').value;
+      if (!prompt) {
+        alert("Please enter a prompt!");
+        return;
+      }
+      document.getElementById('result').innerHTML = "<p>Generating...</p>";
+
+      // Dummy image for offline demo (replace with your API if needed)
+      const dummyImage = "icon.png";
+      setTimeout(() => {
+        document.getElementById('result').innerHTML = `<img src="${dummyImage}" alt="Generated Image">`;
+      }, 1000);
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js');
+    }
+  </script>
+</body>
+</html>

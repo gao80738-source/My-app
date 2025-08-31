@@ -1,0 +1,16 @@
+{
+  "name": "AI Image Generator",
+  "short_name": "AI Image",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#ff7f00",
+  "description": "A simple AI Image Generator app",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
